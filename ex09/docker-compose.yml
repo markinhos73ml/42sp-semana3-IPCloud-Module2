@@ -1,0 +1,27 @@
+version: '3.9'
+
+services:
+  dev:
+    build: .
+    container_name: dev-instance
+    volumes:
+      - ../:/cloud
+    working_dir: /cloud
+    command: /bin/bash
+    env_file:
+      - ../dev.env
+    depends_on:
+      - localstack
+
+  localstack:
+    image: localstack/localstack:latest
+    container_name: localstack
+    ports:
+      - "4566:4566"   # Porta padrão do LocalStack
+    environment:
+      - SERVICES=s3,iam,lambda
+      - DEBUG=1
+      - DATA_DIR=/tmp/localstack/data
+      - DOCKER_HOST=unix:///var/run/docker.sock
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock"

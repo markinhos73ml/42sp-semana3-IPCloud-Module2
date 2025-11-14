@@ -1,0 +1,4 @@
+image*.jpg
+/prod.env
+__pycache__/
+README.md
